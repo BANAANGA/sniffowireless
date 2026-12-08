@@ -49,7 +49,7 @@ def beacon(ssid=b"HomeNet"):
 
 def data_frame(payload=b"SECRET-CONTENTS-OF-SOMEBODYS-TRAFFIC" * 4):
     return bytes(RadioTap(present="Channel+dBm_AntSignal", ChannelFrequency=2437, dBm_AntSignal=-50)
-                 / Dot11(type=2, subtype=0, FCfield="to-DS", addr1=BSSID, addr2="00:aa:bb:cc:dd:01", addr3=BSSID)) + payload
+                 / Dot11(type=2, subtype=0, FCfield=1, addr1=BSSID, addr2="00:aa:bb:cc:dd:01", addr3=BSSID)) + payload
 
 
 def le_advert(mac="c4:11:22:33:44:01", name=b"Kitchen Scale"):
