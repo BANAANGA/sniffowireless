@@ -119,7 +119,7 @@ def test_capabilities_join_the_fingerprint_and_merge_between_frames():
 
 def data_frame(src, dst, bssid, seq, rate=None, ts=1_000_000.0, to_ds=True):
     rt = RadioTap(present="Rate+dBm_AntSignal", Rate=rate, dBm_AntSignal=-55) if rate else RadioTap()
-    pkt = rt / Dot11(type=2, subtype=0, FCfield="to-DS" if to_ds else "from-DS", addr1=bssid, addr2=src, addr3=dst, SC=seq << 4)
+    pkt = rt / Dot11(type=2, subtype=0, FCfield=1 if to_ds else 2, addr1=bssid, addr2=src, addr3=dst, SC=seq << 4)
     pkt.time = ts
     return pkt
 

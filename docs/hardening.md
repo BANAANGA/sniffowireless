@@ -32,7 +32,7 @@ GitHub Actions runs on every pull request and push to `main` and `stable`, and o
 - the GitHub Actions in the workflows are pinned to a commit, not a tag that could be moved; Dependabot proposes their updates,
 - a build of the image for 64-bit and 32-bit Raspberry Pi systems.
 
-One advisory is accepted on purpose: scapy `GHSA-cq46-m9x9-j8w2` is about loading a pickled session file in scapy's interactive shell. The application never starts that shell or loads sessions, so it is not reachable. The fixed scapy version renames packet-flag names that the capture code relies on, so it is not adopted until it has been tried against real captures.
+scapy is at 2.8.0, which fixes `GHSA-cq46-m9x9-j8w2` (loading a pickled session file in scapy's interactive shell, which the application never did). Scapy 2.7 renamed the frame-control flag names (`to-DS` became `to_DS`). The application reads those flags as numbers, and the radiotap fields it uses (signal, noise, frequency, rate, MCS) read the same as on 2.6.1. No advisory is ignored any more.
 
 ## What you should do
 

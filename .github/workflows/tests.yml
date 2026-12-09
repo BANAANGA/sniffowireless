@@ -37,7 +37,6 @@ jobs:
       - name: Tests
         run: python -m pytest -q -p no:cacheprovider tests
 
-      # scapy's advisory is about loading a pickled session in its interactive shell, which this app never does (see
-      # docs/hardening.md). Anything else found here fails the check.
+      # Anything found here fails the check.
       - name: Dependency audit
-        run: pip-audit -r requirements.txt --ignore-vuln GHSA-cq46-m9x9-j8w2
+        run: pip-audit -r requirements.txt

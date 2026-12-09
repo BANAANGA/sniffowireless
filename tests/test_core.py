@@ -68,7 +68,7 @@ def test_beacon_6ghz():
 
 
 def test_data_to_ds():
-    p = frame(Dot11(type=2, subtype=0, FCfield="to-DS", addr1=AP, addr2=CL, addr3="ff:ff:ff:ff:ff:ff"))
+    p = frame(Dot11(type=2, subtype=0, FCfield=1, addr1=AP, addr2=CL, addr3="ff:ff:ff:ff:ff:ff"))
     obs = parse_frame(p)
     client = [o for o in obs if o["t"] == "wifi_client"][0]
     assert client["mac"] == CL and client["bssid"] == AP and client["frame"] == "data"
@@ -336,7 +336,7 @@ def eapol_frame(ack, mic, secure, src, dst, ts=1000.0):
     ki = (2 << 0) | (1 << 3) | (ack << 7) | (mic << 8) | (secure << 9)
     body = struct.pack(">B H H 8s 32s 16s 8s 8s 16s H", 2, ki, 0, b"\x00" * 8, b"\x11" * 32, b"\x00" * 16,
                        b"\x00" * 8, b"\x00" * 8, b"\x22" * 16, 0)
-    fc = "to-DS" if src != AP else "from-DS"
+    fc = 1 if src != AP else 2  # to-DS, from-DS (as numbers: scapy 2.7 renamed the flags)
     pkt = RadioTap() / Dot11(type=2, subtype=0, FCfield=fc, addr1=dst, addr2=src, addr3=AP) / \
         LLC() / SNAP(OUI=0, code=0x888e) / EAPOL(version=1, type=3) / Raw(load=body)
     pkt = pkt.__class__(bytes(pkt))
