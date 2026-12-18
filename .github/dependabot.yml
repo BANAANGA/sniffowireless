@@ -1,7 +1,20 @@
-# The workflows pin each action to a commit (a moved tag cannot change what runs); this proposes the updates once a week.
+# The workflows pin each action to a commit (a moved tag cannot change what runs); this proposes the updates once a week,
+# and those of the Python packages in requirements.txt and of the Docker base image. Each comes as a pull request that
+# CI tests; requirements.txt pins exact versions, so nothing changes without one.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]   # 3.12 -> 3.13 is a decision, not a bump
