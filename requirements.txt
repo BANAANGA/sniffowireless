@@ -1,6 +1,6 @@
 scapy==2.8.0   # 2.6.1 and older: GHSA-cq46-m9x9-j8w2 (pickle in the interactive shell's -s session loading, unused here)
 fastapi==0.168.3
-starlette==1.11.0   # CVE-2026-48710 is fixed in 1.0.1; 1.11.0 is what the tests ran on
+starlette==1.11.1   # CVE-2026-48710 is fixed in 1.0.1; 1.11.0 is what the tests ran on
 uvicorn==0.58.0
 paho-mqtt==2.2.0
 pyserial==3.5
